@@ -6,9 +6,9 @@ BE-221 Introduction to CAD · University of Arizona · Fall 2026
 **Live site:** https://rayolguinm.github.io/SolidWorks/
 
 ## What this is
-An interactive web portfolio of 11 homework sets and 1 project: 70 SolidWorks part files, 11 assemblies and 23 ANSI drawings. It has a four-viewport 3D studio, engineering analysis typeset in LaTeX, a referenced validation audit, and a phone layout for iPhone.
+An interactive web portfolio of 12 homework sets and 2 projects: 84 SolidWorks part files, 12 assemblies and 24 ANSI drawings. It has a four-viewport 3D studio, engineering analysis typeset in LaTeX, a referenced validation audit, and a phone layout for iPhone.
 
-Every model, mesh, preview and drawing sheet was extracted directly from the original `.SLDPRT`, `.SLDASM` and `.SLDDRW` binaries. Nothing was redrawn by hand.
+Every model, mesh, preview and drawing sheet was extracted directly from the original `.SLDPRT`, `.SLDASM` and `.SLDDRW` binaries. Nothing was redrawn by hand. One labelled exception: the four Toolbox parts in Project 2 (30T gear, 80T gear, thrust bearing, M8 screw) use the geometry stored inside the assembly file, and their card previews are rendered from that geometry, because the Toolbox library files only store a generic preview.
 
 ## Page architecture
 The page tells one story in two parts.
@@ -21,8 +21,9 @@ The page tells one story in two parts.
 | Act I · From sketch to solid (*Dallo schizzo al solido*) | `#act1` | HW1 to HW4 |
 | Act II · The language of drawings (*Il linguaggio del disegno*) | `#act2` | HW5, HW6 |
 | Act III · Parts that move together (*Parti che si muovono insieme*) | `#act3` | HW7, HW8 |
-| Act IV · Designing for production (*Progettare per la produzione*) | `#act4` | HW9, HW10, HW11 |
-| Act V · From file to object (*Dal file all'oggetto*) | `#act5` | Project 1 |
+| Act IV · Designing for production (*Progettare per la produzione*) | `#act4` | HW9, HW10, HW11, HW12 |
+| Act V · From file to object (*Dal file all'oggetto*) | `#act5` | Project 1, Project 2 |
+| Vocabulary · The technical language | `#vocab` | 133 terms for HW1 to HW12, Project 1 and Project 2 |
 
 Each act opens with a short story paragraph and an "Electrical engineering lens" that ties the work back to EE. Each homework section lists its models (click to open in the 3D studio) and drawings (click to open in the zoomable sheet viewer).
 
@@ -31,13 +32,25 @@ Each act opens with a short story paragraph and an "Electrical engineering lens"
 |---|---|---|
 | A · Technical skill map | `#skills` | Feature counts read from the files, capabilities list |
 | B · 3D viewport studio | `#studio` | Third-angle 4-up viewports, section, explode, display modes, mass properties |
-| C · Engineering analysis | `#analysis` | C.1 to C.11 (projections, SE(3) transforms, mass properties, tessellation, rack and pinion, four-bar, spring, threads, 3D printing, gear trains, tolerance stacks) |
-| D · Drawing set | `#drawings` | All 23 sheets |
+| C · Engineering analysis | `#analysis` | C.1 to C.13 (projections, SE(3) transforms, mass properties, tessellation, rack and pinion, four-bar, spring, threads, 3D printing, gear trains, tolerance stacks, equations and design tables, the four-gear box) |
+| D · Drawing set | `#drawings` | All 24 sheets |
 | E · Validation audit and references | `#refs` | Claim-by-claim audit and APA 7 reference list (peer-reviewed papers, reference books and standards; no Wikipedia) |
 
 The sticky navigation highlights the act or appendix you are reading.
 
 ## What is new in this version
+- **Technical vocabulary (Part I · The vocabulary, `#vocab`).** 133 professional terms, each listed under the homework or project where it was first needed, with a short definition and, where it applies, a note on where the term appears in the files. The section has a search box and two orders: by assignment and A to Z. Every homework and project header now shows its term list with a link to the definitions. The terms are stored with each assignment in the page data (`vocab`), so adding a term means adding one line.
+
+### Earlier update (HW12 and Project 2)
+- **HW12 · Design Intent: Global Variables, Equations & Design Tables.** A three-hole plate and a three-boss block driven by one global variable (`box_height = 50`), with 12 and 19 equations read from the files, plus two parts driven by embedded Excel design tables (6 and 3 configurations). 4 parts, 9 configuration previews.
+- **Project 2 · 4-Gear Box.** Two-stage spur-gear reducer (module 2, 30T and 80T, 20° pressure angle, 7.11 : 1 on 110 mm centers) in a gray cast iron housing with cover, gasket, three shafts, lubricating nipple, four thrust ball bearings and fourteen M8 socket head cap screws. 1 assembly with 29 placed components, 10 part files, 1 exploded BOM drawing.
+- **3D studio.** Opens on the gear box. Its housing and cover are translucent, as in the SolidWorks file, and its explode slider separates the parts along the shaft axis in the order of the exploded drawing. Part masses use the densities stored in the part files.
+- **Analysis C.12:** the equation-driven plate as a function of one variable, with an interactive solver (slider) and both design tables with closed-form volumes.
+- **Analysis C.13:** gear geometry, train value, contact ratio, reflected inertia, thread engagement and masses for the gear box.
+- **Validation:** 6 new closed-form volume checks (19 total, max error still 0.51%), 11 new audit rows, 3 new peer-reviewed references (Lin, Gossard & Light 1981; Simpson 2004; Camba, Contero & Company 2016).
+- **Story:** HW12 joins Act IV and Project 2 joins Act V (nav label "V Projects"). Counts, share image and page text are updated everywhere.
+
+### Earlier update (HW10 and HW11)
 - **HW10 · Compound Gear Trains & Motion Study.** Two-stage (Project 10-11, 7.11 : 1) and three-stage (Project 10-15, 18.96 : 1) spur-gear reducers with Toolbox 16DP 14.5° gears, 24:64 gear mates and a rotary motor motion study. 2 assemblies, 5 unique parts, 2 exploded BOM drawings.
 - **HW11 · Tolerancing & Worst-Case Stack-Up.** Step block (Figure P8-2), three-hole plate with chain vs baseline dimensioning (Figure P8-5), and Box Top / Box Bottom fit check (Project 8-12). 4 parts, 3 drawings.
 - **Analysis C.10:** gear geometry, train value, contact ratio, a pinion interference note, and the inertia the motor sees (reflected inertia from the meshes).
@@ -57,13 +70,16 @@ The sticky navigation highlights the act or appendix you are reading.
 | `assets/*_sheet.png` | Drawing sheets extracted at native resolution. |
 | `assets/*_user.png`, `*.jpg` | Sketch screenshots and renders. |
 
-New HW10 and HW11 assets follow the same naming pattern, for example `assets/HW10_Olguin_HW10_Olguin_Prj1015_HW10_Olguin_Prj1015.txt` and `assets/HW11_Olguin_HW11_Olguin_Prj85_sheet.png`.
+New assets follow the same naming pattern: HW12 files start with `assets/HW12_Olguin_` (configuration previews end in `_cfgN_Name.png`) and Project 2 files start with `assets/P2_Olguin_`.
 
 ## Publish on GitHub Pages
 1. In the `rayolguinm/SolidWorks` repository, upload `index.html`, `og-image.png`, `README.md` **and the whole `assets` folder** (Add file > Upload files, drag them in, commit). Existing asset files are unchanged; the new ones are added alongside them.
 2. Settings > Pages: Branch `main`, folder `/ (root)`.
 3. After the green check, open the site and hard-refresh.
 4. LinkedIn caches previews. To show the new share image, paste the link into https://www.linkedin.com/post-inspector/ and click Inspect.
+
+## Roll back to the previous version
+This update only adds files to `assets` and replaces `index.html`, `README.md` and `og-image.png`; no existing asset changes. GitHub keeps every earlier commit: open the repository's commit history, pick the commit from before this upload, and use "Browse files" to download the three earlier files, then upload them again to restore the previous site.
 
 ## Notes
 - The 3D studio needs WebGL and loads Three.js and MathJax from the jsDelivr CDN, so the page needs an internet connection.
