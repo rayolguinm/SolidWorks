@@ -82,6 +82,7 @@ New assets follow the same naming pattern: HW12 files start with `assets/HW12_Ol
 This update only adds files to `assets` and replaces `index.html`, `README.md` and `og-image.png`; no existing asset changes. GitHub keeps every earlier commit: open the repository's commit history, pick the commit from before this upload, and use "Browse files" to download the three earlier files, then upload them again to restore the previous site.
 
 ## Notes
+- If a file is not found in `assets`, the page also looks for it next to `index.html`, so the site keeps working when a new asset was uploaded to the top level of the repository by mistake.
 - The 3D studio needs WebGL and loads Three.js and MathJax from the jsDelivr CDN, so the page needs an internet connection.
 - Opening `index.html` directly from disk will not load the meshes because browsers block `fetch` on `file://`. Use the live site or a local server (`python -m http.server`).
 - The gear interference note in C.10 is a design observation about ideal 14.5° full-depth gearing. It does not change the assemblies or the ratios.
