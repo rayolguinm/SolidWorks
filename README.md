@@ -8,7 +8,7 @@ BE-221 Introduction to CAD · University of Arizona · Fall 2026
 ## What this is
 An interactive web portfolio of 12 homework sets and 2 projects: 84 SolidWorks part files, 12 assemblies and 24 ANSI drawings. It has a four-viewport 3D studio, engineering analysis typeset in LaTeX, a referenced validation audit, and a phone layout for iPhone.
 
-Every model, mesh, preview and drawing sheet was extracted directly from the original `.SLDPRT`, `.SLDASM` and `.SLDDRW` binaries. Nothing was redrawn by hand. One labelled exception: the four Toolbox parts in Project 2 (30T gear, 80T gear, thrust bearing, M8 screw) use the geometry stored inside the assembly file, and their card previews are rendered from that geometry, because the Toolbox library files only store a generic preview.
+Every model, mesh and drawing sheet was extracted directly from the original `.SLDPRT`, `.SLDASM` and `.SLDDRW` binaries. Nothing was redrawn by hand. The card thumbnails are isometric renders of those same extracted meshes (see below). One labelled exception: the four Toolbox parts in Project 2 (30T gear, 80T gear, thrust bearing, M8 screw) use the geometry stored inside the assembly file, because the Toolbox library files only store a generic preview.
 
 ## Page architecture
 The page tells one story in two parts.
@@ -39,6 +39,9 @@ Each act opens with a short story paragraph and an "Electrical engineering lens"
 The sticky navigation highlights the act or appendix you are reading.
 
 ## What is new in this version
+- **Clean card thumbnails (Dec 2026).** All 80 part and assembly thumbnails were re-rendered from the extracted meshes. The old SolidWorks-embedded previews carried sketch planes ("Plane1"), named reference axes and planes (AX_SHAFT, Axis1, CBORE_BOTTOM, GEAR FACE), dimension callouts, and inconsistent saved view orientations; five assembly cards showed a whole drawing sheet instead of the model. Every thumbnail now uses one standard: true isometric view along $(1,1,1)$ with $+Y$ up (the same view the 3D studio opens in), orthographic projection, the studio's own materials and lights, feature edges above $28^\circ$, and a fit to the visible geometry with clear space around it so the PART and ASSEMBLY badges never cover the model. Colours match the 3D studio exactly: brass for the vise jaw and jaw plate, the Project 2 assembly colours for the housing, cover, gasket and lubricating nipple, and the studio palette for assembly components. To restore the previous thumbnails, copy `_backup/previews_v1/*` back over the files of the same name.
+
+### Earlier update (vocabulary)
 - **Technical vocabulary (Part I · The vocabulary, `#vocab`).** 133 professional terms, each listed under the homework or project where it was first needed, with a short definition and, where it applies, a note on where the term appears in the files. The section has a search box and two orders: by assignment and A to Z. Every homework and project header now shows its term list with a link to the definitions. The terms are stored with each assignment in the page data (`vocab`), so adding a term means adding one line.
 
 ### Earlier update (HW12 and Project 2)
@@ -66,7 +69,8 @@ The sticky navigation highlights the act or appendix you are reading.
 | `og-image.png` | 1200 × 627 share image that LinkedIn shows with the link. |
 | `README.md` | This file. |
 | `assets/*.txt` | Compressed triangle meshes (base64 of zlib-deflated binary: header, float32 positions in meters, int8 normals, uint32 indices). |
-| `assets/*_prev.png` | SolidWorks preview thumbnails extracted from each file. |
+| `assets/*_prev.png` | Card thumbnails: isometric renders (640 × 480, transparent background) of each extracted mesh. |
+| `_backup/previews_v1/` | The previous thumbnails (SolidWorks-embedded previews), kept so the old look can be restored. Not linked from the page. |
 | `assets/*_sheet.png` | Drawing sheets extracted at native resolution. |
 | `assets/*_user.png`, `*.jpg` | Sketch screenshots and renders. |
 
